@@ -1,0 +1,19 @@
+import requests
+
+
+SERIALY = ["Naruto", "Jujutsu_Kaisen", "Demon_Slayer84949"]
+HEADERS = {"User-Agent": "popularita-serialov/0.1 (https://github.com/kojdapeter)"} 
+
+for serial in SERIALY:
+    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
+        f"en.wikipedia/all-access/user/{serial}/daily/20261201/20261220")
+
+
+response = requests.get(url, headers=HEADERS, timeout=10)
+
+if response.status_code != 200:
+    print("hello world")
+
+data = response.json()
+for item in data["items"]:
+    print(item["timestamp"], item["views"])
