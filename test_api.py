@@ -1,5 +1,8 @@
 import requests
+import os
+import json
 
+os.makedirs("data/raw", exist_ok=True)
 
 SERIALY = ["Naruto", "Jujutsu_Kaisen", "Demon_Slayer84949"]
 HEADERS = {"User-Agent": "popularita-serialov/0.1 (https://github.com/kojdapeter)"} 
@@ -18,6 +21,10 @@ for serial in SERIALY:
     spolu = 0
 
     data = response.json()
+
+    with open (f"data/raw/{serial}.json", "w", encoding="utf-8") as subor:
+        json.dump(data, subor, indent = 2)
+
     for item in data["items"]:
         spolu = spolu + item["views"]
     print(f"{serial}: {spolu} návštev")
