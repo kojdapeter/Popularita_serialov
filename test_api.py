@@ -9,11 +9,15 @@ for serial in SERIALY:
         f"en.wikipedia/all-access/user/{serial}/daily/20261201/20261220")
 
 
-response = requests.get(url, headers=HEADERS, timeout=10)
+    response = requests.get(url, headers=HEADERS, timeout=10)
 
-if response.status_code != 200:
-    print("hello world")
+    if response.status_code != 200:
+        print(serial, "chyba:", response.status_code)
+        continue
+    
+    spolu = 0
 
-data = response.json()
-for item in data["items"]:
-    print(item["timestamp"], item["views"])
+    data = response.json()
+    for item in data["items"]:
+        spolu = spolu + item["views"]
+    print(f"{serial}: {spolu} návštev")
