@@ -20,6 +20,19 @@ def transformuj(data):
         print(f"Vyhodených riadkov:  {pred-po}")
     return df
 
+def transformuj_epizody(data):
+
+    df = pd.DataFrame(data)
+    df = df[["season", "number", "name", "airdate"]]
+
+    df = df.rename(columns={"season": "cislo_sezony", "number" : "cislo_epizody", "name" : "nazov", "airdate" : "datum_vydania"})
+    df = df.dropna(subset=["cislo_epizody"])
+    df = df.drop_duplicates(subset=["cislo_sezony", "cislo_epizody"])
+
+    df["datum_vydania"] = pd.to_datetime(df["datum_vydania"], errors="coerce")
+
+    return df
+
 if __name__ == "__main__":
     with open("data/raw/Naruto.json", encoding="utf-8") as subor:
         data = json.load(subor)

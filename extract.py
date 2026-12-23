@@ -23,8 +23,28 @@ def stiahni(serial,od,do):
     
     data = response.json()
 
-    os.makedirs("data/raw", exist_ok=True)
-    with open (f"data/raw/{serial}_{od_text}_{do_text}.json", "w", encoding="utf-8") as subor:
+    priecinok = f"data/raw/{serial}"
+    os.makedirs(priecinok, exist_ok=True)
+    with open (f"{priecinok}/navstevnost_{od_text}_{do_text}.json", "w", encoding="utf-8") as subor:
+        json.dump(data, subor, indent = 2)
+
+    return data
+
+def stiahni_epizody(serial, tvmaze_id):
+
+    url = (f"https://api.tvmaze.com/shows/{tvmaze_id}/episodes")
+
+    response = requests.get(url, headers=HEADERS, timeout=10)
+
+    if response.status_code != 200:
+        print(serial, "chyba: ", response.status_code)
+        return None
+
+    data = response.json()
+
+    priecinok = f"data/raw/{serial}"
+    os.makedirs(priecinok , exist_ok=True)
+    with open (f"{priecinok}/epizody.json", "w", encoding="utf-8") as subor:
         json.dump(data, subor, indent = 2)
 
     return data
