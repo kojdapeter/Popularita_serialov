@@ -5,9 +5,15 @@ import json
 
 HEADERS = {"User-Agent": "popularita-serialov/0.1 (https://github.com/kojdapeter)"} 
 
-def stiahni(serial):
+def stiahni(serial,od,do):
+
+    od_text = od.strftime("%Y%m%d")
+    do_text = do.strftime("%Y%m%d")
+
     url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
-        f"en.wikipedia/all-access/user/{serial}/daily/20261201/20261220")
+        f"en.wikipedia/all-access/user/{serial}/daily/{od_text}/{do_text}")
+
+    print(url)
 
     response = requests.get(url, headers=HEADERS, timeout=10)
 
@@ -18,7 +24,7 @@ def stiahni(serial):
     data = response.json()
 
     os.makedirs("data/raw", exist_ok=True)
-    with open (f"data/raw/{serial}.json", "w", encoding="utf-8") as subor:
+    with open (f"data/raw/{serial}_{od_text}_{do_text}.json", "w", encoding="utf-8") as subor:
         json.dump(data, subor, indent = 2)
 
     return data
