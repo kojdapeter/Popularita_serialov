@@ -11,8 +11,15 @@ DO UPDATE SET pocet_navstev = EXCLUDED.pocet_navstev;
 
 def uloz(df,clanok):
     with psycopg.connect("dbname=serialy") as conn:
-        riadok = conn.execute(
-            "SELECT serial_id FROM popularita_serialov.serial WHERE clanok = %s",(clanok,),
+        conn.execute(
+            """
+            INSERT INTO popularita_serialov.serial (nazov,clanok)
+            VALUES (%s,%s)
+            ON CONFLICT (clanok) DO NOTHING
+            """,
+            (clanok.replace("_", " "), clanok),
+        )        
+        riadok = conn.execute("SELECT serial_id FROM popularita_serialov.serial WHERE clanok = %s",(clanok,),
         ).fetchone()
 
         if riadok is None:

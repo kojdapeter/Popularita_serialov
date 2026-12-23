@@ -23,7 +23,6 @@ def transformuj(data):
 if __name__ == "__main__":
     with open("data/raw/Naruto.json", encoding="utf-8") as subor:
         data = json.load(subor)
-        data["items"].append(data["items"][0])
         df = transformuj(data)
         print(df)
         print(df.dtypes)
