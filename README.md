@@ -37,3 +37,11 @@ psql serialy -f sql/analyza.sql
 
 - Návštevnosť: Wikimedia Analytics API (CC0)
 - Epizódy: [TVmaze](https://www.tvmaze.com) (CC BY-SA)
+
+### Cez Docker
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose logs pipeline
+```
