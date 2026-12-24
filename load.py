@@ -2,6 +2,9 @@ import json
 import psycopg
 from transform import transformuj
 import pandas as pd
+import os 
+
+DATABAZA = os.environ.get("DATABAZA", "dbname=serialy")
 
 UPSERT = """
 INSERT INTO popularita_serialov.navstevnost (serial_id,datum,pocet_navstev)
@@ -11,7 +14,7 @@ DO UPDATE SET pocet_navstev = EXCLUDED.pocet_navstev;
 """
 
 def uloz(df,clanok):
-    with psycopg.connect("dbname=serialy") as conn:
+    with psycopg.connect(DATABAZA) as conn:
         conn.execute(
             """
             INSERT INTO popularita_serialov.serial (nazov,clanok)
@@ -38,7 +41,7 @@ DO UPDATE SET datum_vydania = EXCLUDED.datum_vydania, nazov = EXCLUDED.nazov
 """
 
 def uloz_epizody(df,clanok):
-    with psycopg.connect("dbname=serialy") as conn:
+    with psycopg.connect(DATABAZA) as conn:
         riadok = conn.execute("SELECT serial_id FROM popularita_serialov.serial WHERE CLANOK = %s",(clanok,),
         ).fetchone()
 
