@@ -2,10 +2,12 @@ from extract import stiahni
 from load import uloz
 from transform import transformuj_epizody
 from transform import transformuj
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 from extract import stiahni_epizody 
 from load import uloz_epizody
 
+
+print(f"--- Beh  {datetime.now():%Y-%m-%d %H:%M} --- ")
 SERIALY = {
     "Naruto" : 495,
     "Jujutsu_Kaisen" : 48450,
